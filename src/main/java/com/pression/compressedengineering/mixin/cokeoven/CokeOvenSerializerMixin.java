@@ -56,7 +56,6 @@ abstract public class CokeOvenSerializerMixin extends IERecipeSerializer<CokeOve
         }
     }
 
-    //I'm going to be honest, I don't know what these two do. I just modified them to accommodate the fluid.
     @Inject(method = "fromNetwork(Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/network/FriendlyByteBuf;)Lblusunrize/immersiveengineering/api/crafting/CokeOvenRecipe;",
     remap = false, at = @At("RETURN"), cancellable = true)
     private void onFromNetwork(ResourceLocation recipeId, FriendlyByteBuf buffer, CallbackInfoReturnable<CokeOvenRecipe> cir){
