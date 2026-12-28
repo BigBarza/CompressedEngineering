@@ -1,7 +1,6 @@
 package com.pression.compressedengineering.mixin.compat.immersivetechnology;
 
 import blusunrize.immersiveengineering.api.ApiUtils;
-import blusunrize.immersiveengineering.api.crafting.CokeOvenRecipe;
 import blusunrize.immersiveengineering.common.register.IEFluids;
 import com.google.gson.JsonObject;
 import com.pression.compressedengineering.interfaces.CokeOvenFluidOutput;
@@ -49,7 +48,7 @@ public class AdvCokeOvenSerializerMixin {
             remap = false,
             at = @At(value = "HEAD")
     )
-    private void recipeSafeguard(ResourceLocation recipeId, JsonObject json, ICondition.IContext context, CallbackInfoReturnable<CokeOvenRecipe> cir){
+    private void recipeSafeguard(ResourceLocation recipeId, JsonObject json, ICondition.IContext context, CallbackInfoReturnable<AdvancedCokeOvenRecipe> cir){
         if(!json.has("creosote")){
             json.addProperty("creosote", 0);
         }
@@ -57,8 +56,8 @@ public class AdvCokeOvenSerializerMixin {
 
     @Inject(method = "fromNetwork(Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/network/FriendlyByteBuf;)Lmctmods/immersivetechnology/common/recipes/AdvancedCokeOvenRecipe;",
             remap = false, at = @At("RETURN"), cancellable = true)
-    private void onFromNetwork(ResourceLocation recipeId, FriendlyByteBuf buffer, CallbackInfoReturnable<CokeOvenRecipe> cir){
-        CokeOvenRecipe recipe = cir.getReturnValue();
+    private void onFromNetwork(ResourceLocation recipeId, FriendlyByteBuf buffer, CallbackInfoReturnable<AdvancedCokeOvenRecipe> cir){
+        AdvancedCokeOvenRecipe recipe = cir.getReturnValue();
         FluidStack fluid = buffer.readFluidStack();
         CokeOvenFluidOutput recipeFluid = (CokeOvenFluidOutput) recipe;
         recipeFluid.setFluidOutput(fluid);
